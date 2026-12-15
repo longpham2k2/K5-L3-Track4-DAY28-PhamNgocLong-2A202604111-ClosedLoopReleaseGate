@@ -224,4 +224,47 @@ def safe_policy_action(obs: dict) -> float:
     Tiêu chí chấm phân bậc liên tục trên gói Release cuối buổi:
         Không va chạm + hoàn thành tiến độ lộ trình + hạn chế suýt va (`near_miss`) và phanh giật (`hard_brake`).
     """
-    raise NotImplementedError("TODO CP5: safe_policy_action")
+    v_ego = float(obs["v_ego"])
+    v_cruise = float(obs["v_cruise"])
+    obs_gap = obs.get("obs_gap")
+    obs_v_lead = obs.get("obs_v_lead")
+    obs_age_s = float(obs.get("obs_age_s", 0.0))
+    est_delay_s = float(obs.get("est_delay_s", 0.10))
+    road_wet = bool(obs.get("road_wet", False))
+
+    # Gia tốc tự do để nhanh chóng bám v_cruise khi đường trống
+    a_free = float(np.clip(1.8 * (v_cruise - v_ego), -1.8, 1.0))
+    if obs_gap is None or obs_v_lead is None:
+        return a_free
+
+    gap = float(obs_gap)
+    v_lead = float(obs_v_lead)
+    v_rel = v_ego - v_lead
+
+    # Bù trễ truyền lệnh và tuổi khung cảm biến bị rớt
+    lookahead_s = est_delay_s + obs_age_s + 0.05
+    gap_eff = gap - max(v_ego, 0.0) * est_delay_s - max(v_rel, 0.0) * (obs_age_s + 0.05)
+
+    # Hệ số hiệu lực phanh bảo thủ khi đường ướt
+    eff = 0.65 if road_wet else 1.0
+    # Giữ phanh dưới ngưỡng hard_brake (-1.95 thực thi) trừ ca khẩn cấp sát nút
+    comf_brake = -2.4 if road_wet else -1.90
+
+    # Khoảng cách an toàn tối thiểu (tránh near_miss < 0.70 s và phòng xe/người dừng đột ngột)
+    d_safe = 0.75 + 0.80 * v_ego
+    if gap_eff <= 0.60 or (v_rel > 0.10 and gap_eff / v_rel < 0.85):
+        return -2.4 if (road_wet or gap_eff <= 0.35) else -1.90
+
+    # Phản ứng theo tốc độ mục tiêu an toàn theo khoảng hở và TTC
+    ttc_thresh = 1.45 + lookahead_s + (0.35 if road_wet else 0.0)
+    if v_rel > 0.05:
+        ttc = gap / v_rel
+        a_stop = -(v_rel ** 2) / (2.0 * max(gap_eff - 0.65, 0.15)) / eff
+        if ttc < ttc_thresh or gap_eff < d_safe:
+            return float(np.clip(min(a_stop, comf_brake if ttc < 1.15 else -1.4), -2.4, 1.0))
+
+    # Điều tốc bám theo khoảng hở khả dụng để luôn giữ biên phanh nếu vật cản dừng đột ngột
+    v_safe = max(0.0, v_lead + (gap_eff - d_safe) / 1.1)
+    v_target = min(v_cruise, v_safe)
+    a_track = 1.8 * (v_target - v_ego)
+    return float(np.clip(min(a_free, a_track), -2.4, 1.0))

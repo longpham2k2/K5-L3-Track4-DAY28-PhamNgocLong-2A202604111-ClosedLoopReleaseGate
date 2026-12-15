@@ -1,0 +1,65 @@
+{
+  "v1": {
+    "n_episodes": 60,
+    "n_clusters": 15,
+    "success_rate": 0.85,
+    "wilson_95": [
+      0.738852,
+      0.919027
+    ],
+    "wilson_width": 0.180175,
+    "episode_bootstrap_95": [
+      0.766667,
+      0.933333
+    ],
+    "episode_bootstrap_width": 0.166667,
+    "cluster_bootstrap_95": [
+      0.716667,
+      0.966667
+    ],
+    "cluster_bootstrap_width": 0.25,
+    "width_ratio_cluster_over_episode": 1.5
+  },
+  "v2_monolith": {
+    "n_episodes": 60,
+    "n_clusters": 15,
+    "success_rate": 0.5,
+    "wilson_95": [
+      0.377348,
+      0.622652
+    ],
+    "wilson_width": 0.245304,
+    "episode_bootstrap_95": [
+      0.366667,
+      0.616667
+    ],
+    "episode_bootstrap_width": 0.25,
+    "cluster_bootstrap_95": [
+      0.366667,
+      0.633333
+    ],
+    "cluster_bootstrap_width": 0.266667,
+    "width_ratio_cluster_over_episode": 1.0667
+  },
+  "v2_staged_patch": {
+    "n_episodes": 60,
+    "n_clusters": 15,
+    "success_rate": 0.9833333333333333,
+    "wilson_95": [
+      0.911447,
+      0.997052
+    ],
+    "wilson_width": 0.085605,
+    "episode_bootstrap_95": [
+      0.95,
+      1.0
+    ],
+    "episode_bootstrap_width": 0.05,
+    "cluster_bootstrap_95": [
+      0.95,
+      1.0
+    ],
+    "cluster_bootstrap_width": 0.05,
+    "width_ratio_cluster_over_episode": 1.0
+  }
+}

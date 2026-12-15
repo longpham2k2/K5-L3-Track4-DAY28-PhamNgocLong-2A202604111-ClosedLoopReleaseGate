@@ -1,0 +1,92 @@
+{
+  "small_delay_0_to_0.2s": {
+    "monte_carlo": {
+      "budget": 120,
+      "n_hazardous": 5,
+      "n_collisions": 5,
+      "hazard_rate": 0.0417,
+      "worst_case": {
+        "v_init": 1.9671,
+        "gap_cut": 1.0072,
+        "extra_delay_s": 0.1951,
+        "collided": true,
+        "min_ttc_s": Infinity,
+        "hazardous": true,
+        "risk": 10.0
+      }
+    },
+    "cem": {
+      "budget": 120,
+      "n_hazardous": 54,
+      "n_collisions": 54,
+      "hazard_rate": 0.45,
+      "per_iter_hazardous": [
+        2,
+        4,
+        9,
+        12,
+        12,
+        15
+      ],
+      "final_mu": [
+        2.0169,
+        0.8817,
+        0.1308
+      ],
+      "worst_case": {
+        "v_init": 2.1121,
+        "gap_cut": 0.8,
+        "extra_delay_s": 0.0088,
+        "collided": true,
+        "min_ttc_s": Infinity,
+        "hazardous": true,
+        "risk": 10.0
+      }
+    }
+  },
+  "wide_delay_0_to_0.8s": {
+    "monte_carlo": {
+      "budget": 120,
+      "n_hazardous": 40,
+      "n_collisions": 40,
+      "hazard_rate": 0.3333,
+      "worst_case": {
+        "v_init": 2.0514,
+        "gap_cut": 1.7655,
+        "extra_delay_s": 0.6869,
+        "collided": true,
+        "min_ttc_s": Infinity,
+        "hazardous": true,
+        "risk": 10.0
+      }
+    },
+    "cem": {
+      "budget": 120,
+      "n_hazardous": 95,
+      "n_collisions": 95,
+      "hazard_rate": 0.7917,
+      "per_iter_hazardous": [
+        5,
+        18,
+        20,
+        18,
+        15,
+        19
+      ],
+      "final_mu": [
+        2.167,
+        1.1173,
+        0.4632
+      ],
+      "worst_case": {
+        "v_init": 1.8673,
+        "gap_cut": 1.0992,
+        "extra_delay_s": 0.6101,
+        "collided": true,
+        "min_ttc_s": Infinity,
+        "hazardous": true,
+        "risk": 10.0
+      }
+    }
+  }
+}
